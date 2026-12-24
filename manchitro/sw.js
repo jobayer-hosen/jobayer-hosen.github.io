@@ -1,5 +1,0 @@
-// সব ফাইল যন্ত্রে জমা রাখে, তাই ইন্টারনেট ছাড়াও অ্যাপ চলে। ফাইল বদলালে নামটিও বদলায় আর নতুনটি নামে।
-const V='manchitro-1045767c48',F=["./","anek-bengali.woff2","anek-latin.woff2","app.js","extra.json","hind-bengali-400.woff2","hind-bengali-500.woff2","hind-bengali-600.woff2","hind-bengali-700.woff2","hind-latin-400.woff2","hind-latin-500.woff2","hind-latin-600.woff2","hind-latin-700.woff2","icon-180.png","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","routes.json","world.json"];
-addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('manchitro-')&&n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
-addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(registration.scope))return;e.respondWith(caches.open(V).then(c=>c.match(r.mode==='navigate'?'./':r,{ignoreSearch:true})).then(m=>m||fetch(r)))});
