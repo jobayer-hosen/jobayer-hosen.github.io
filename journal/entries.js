@@ -50,7 +50,7 @@ window.JOURNAL = {
     // The map of districts visited. To update it, replace the image file and change the caption.
     map: {
         image: "journal/photos/bangladesh-map.jpg",
-        caption: "32 of 64 districts, across all 8 divisions.",
+        caption: "33 of 64 districts, across all 8 divisions.",
     },
 
     posts: [
