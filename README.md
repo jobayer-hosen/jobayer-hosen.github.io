@@ -8,7 +8,7 @@ Whatever is on the `main` branch on GitHub is the live site, usually within a mi
 ## Where everything is
 
 ```
-index.html                  Home page: opening, about, projects, background, skills and languages, journal, contact
+index.html                  Home page: opening, about, projects, background, skills, journal, contact
 journal.html                Journal page (its posts come from journal/entries.js)
 404.html                    "Page not found" page; also forwards old links to their new address
 
@@ -43,8 +43,7 @@ CLAUDE.md                   Notes for Claude, so it knows how this project works
 | Change the About text | `index.html`, the part marked `About` |
 | Change my About photo | Replace `assets/images/about/portrait.jpg` with a new photo of the same name |
 | Change the photo behind my name | `index.html`, the line with `opening-photo` |
-| Add a skill | `index.html`, the part marked `Skills & Languages`: copy one line in the right group and change the name |
-| Change my languages | `index.html`, the part marked `Skills & Languages` |
+| Add a skill | `index.html`, the part marked `Skills`: copy one line in the right group and change the name |
 | Add a project | Copy a page in `projects/`, then copy one card in `index.html` under `Projects` |
 | Add education, experience or an achievement | `index.html`, the part marked `Background`: copy one `entry` block and change it |
 | Write a journal post or add photos | `journal/entries.js` (instructions are at the top of that file) |

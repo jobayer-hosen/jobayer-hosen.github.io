@@ -11,6 +11,8 @@ This is Jobayer Hosen's personal portfolio, a static site served by GitHub Pages
   Publishing means merging into `main` and pushing. Never publish without a yes.
 - Do not invent facts about Jobayer (skills, dates, achievements). Use what is on the site or what Jobayer tells you.
 - Keep page text short. Jobayer prefers fewer words.
+- Keep the tone modest. Jobayer does not want anything that looks like showing off: for example, languages are
+  one plain sentence in About, not a section.
 
 ## Design rules
 
