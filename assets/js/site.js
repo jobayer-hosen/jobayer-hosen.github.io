@@ -6,7 +6,6 @@
 //   Mobile menu
 //   Reveal on scroll ...... sections fade in as they appear
 //   Highlight the nav link
-//   Accordions ............ click to open (experience)
 //   Lightbox .............. full-screen photo viewer
 //   Glow .................. soft outline that follows the pointer on cards
 //   Typed, rotating words . the line under the name on the home page
@@ -20,6 +19,7 @@
 // =============================================================================
 (function () {
     document.documentElement.classList.remove('no-js');
+    window.addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('is-ready'), 200));   // turns on smooth scrolling
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover)').matches;
 
@@ -89,34 +89,20 @@
         });
     }
 
-    // --- Highlight the nav link for the section in view ---
-    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
-    if (navLinks.length && 'IntersectionObserver' in window) {
+    // --- Highlight the nav link for the section in view (home page only) ---
+    if (document.querySelector('.nav-link[href^="#"]') && 'IntersectionObserver' in window) {
+        const navLinks = document.querySelectorAll('.nav-link');
         const byId = {};
-        navLinks.forEach(link => { byId[link.getAttribute('href').slice(1)] = link; });
+        navLinks.forEach(link => { byId[link.getAttribute('href').replace(/^#|\.html$/g, '')] = link; });   // "#about" → about, "journal.html" → journal
         const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting && byId[entry.target.id]) {
-                    navLinks.forEach(l => l.classList.remove('is-active'));
-                    byId[entry.target.id].classList.add('is-active');
-                }
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(l => l.classList.remove('is-active'));
+                if (byId[entry.target.id]) byId[entry.target.id].classList.add('is-active');
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        Object.keys(byId).forEach(id => {
-            const section = document.getElementById(id);
-            if (section) sectionObserver.observe(section);
-        });
+        document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
     }
-
-    // --- Accordions ---
-    document.querySelectorAll('.accordion').forEach(acc => {
-        const button = acc.querySelector('.accordion-button');
-        if (button) button.addEventListener('click', () => {
-            const open = acc.classList.toggle('is-open');
-            button.setAttribute('aria-expanded', String(open));
-            setTimeout(measureScenes, 400);   // the page got taller or shorter: re-measure the scroll effects
-        });
-    });
 
     // --- Lightbox: any link with data-lightbox opens its image full screen.
     //     Links sharing the same data-lightbox name form a set you can step through. ---
@@ -381,7 +367,7 @@
 
     // --- A line that draws itself down a list and switches each step on as it arrives ---
     document.querySelectorAll('[data-draw]').forEach(box => {
-        const steps = [...box.children].filter(el => el.matches('.timeline-item, .pipeline-step'));
+        const steps = [...box.children].filter(el => el.matches('.entry, .pipeline-step'));
         if (steps.length < 2) return;
         const line = document.createElement('span');
         const fill = document.createElement('i');
@@ -390,10 +376,10 @@
         line.append(fill);
         box.append(line);
         box.classList.add('draw-ready');
-        // Where the centre of a step's dot (or number box) sits, measured from the top of the list
+        // Where the centre of a step's icon tile (or number box) sits, measured from the top of the list
         const dotY = step => {
-            const num = step.querySelector('.step-num');
-            return step.offsetTop + (num ? num.offsetTop + num.offsetHeight / 2 : 34);
+            const mark = step.querySelector('.icon-tile, .step-num');
+            return step.offsetTop + mark.offsetTop + mark.offsetHeight / 2;
         };
         let top = 0, length = 0, dots = [];
         addScene(() => {

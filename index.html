@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js scroll-smooth">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Only the letters of the Bangla and Hindi "hello" under Languages, which keeps this tiny. If you change those words, change text= as well. -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600&family=Hind:wght@600&text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%E0%A4%B9%E0%A5%88%E0%A4%B2%E0%A5%8B&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -32,15 +34,13 @@
             <a href="#top" class="logo-mark" aria-label="Jobayer Hosen, home">JH</a>
             <nav class="hidden lg:flex items-center gap-1" aria-label="Main">
                 <a href="#about" class="nav-link">About</a>
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#skills" class="nav-link">Skills</a>
                 <a href="#projects" class="nav-link">Projects</a>
-                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#background" class="nav-link">Background</a>
+                <a href="#skills" class="nav-link">Skills</a>
                 <a href="journal.html" class="nav-link">Journal</a>
-                <a href="#contact" class="nav-link">Contact</a>
             </nav>
             <div class="flex items-center gap-2">
-                <a href="mailto:jobayerhosen420@gmail.com" class="btn btn-solid !py-2 !px-4 !text-sm hidden sm:inline-flex">Say hello</a>
+                <a href="#contact" class="btn btn-solid !py-2 !px-4 !text-sm hidden sm:inline-flex">Say hello</a>
                 <button id="menu-button" class="menu-button lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
                     <i class="fas fa-bars text-lg"></i>
                 </button>
@@ -63,12 +63,11 @@
     <aside id="mobile-menu" class="mobile-menu lg:hidden" aria-hidden="true">
         <nav aria-label="Mobile">
             <a href="#about"><span>01</span>About</a>
-            <a href="#education"><span>02</span>Education</a>
-            <a href="#skills"><span>03</span>Skills</a>
-            <a href="#projects"><span>04</span>Projects</a>
-            <a href="#experience"><span>05</span>Experience</a>
-            <a href="journal.html"><span>06</span>Journal</a>
-            <a href="#contact"><span>07</span>Contact</a>
+            <a href="#projects"><span>02</span>Projects</a>
+            <a href="#background"><span>03</span>Background</a>
+            <a href="#skills"><span>04</span>Skills</a>
+            <a href="journal.html"><span>05</span>Journal</a>
+            <a href="#contact"><span>06</span>Contact</a>
         </nav>
         <div class="social-row flex flex-wrap gap-3 pt-8">
             <a href="https://www.linkedin.com/in/jobayerx/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -118,7 +117,7 @@
 
         <!-- ============ About ============
              The photo is assets/images/about/portrait.jpg. To change it, replace that file with a new one of the same name. -->
-        <section id="about" class="py-24 md:py-28 reveal">
+        <section id="about" class="py-16 md:py-24 reveal">
             <h2 class="section-title"><span class="num">01</span>About Me</h2>
             <div class="grid md:grid-cols-5 gap-14 items-center">
                 <div class="md:col-span-3 space-y-5 text-lg leading-relaxed">
@@ -132,7 +131,7 @@
                         Away from engineering, I love to travel. I've already seen a good part of Bangladesh,
                         and I want to travel the whole world.
                     </p>
-                    <a href="journal.html" class="inline-flex items-center gap-2 text-accent font-display font-semibold hover:underline">See where I've been <i class="fas fa-arrow-right text-sm"></i></a>
+                    <a href="journal.html#journal-map" class="inline-flex items-center gap-2 text-accent font-display font-semibold hover:underline">See where I've been <i class="fas fa-arrow-right text-sm"></i></a>
                 </div>
                 <div class="md:col-span-2 pr-4 pt-2">
                     <div class="photo-frame">
@@ -142,58 +141,6 @@
             </div>
         </section>
 
-        <!-- ============ Education ============ -->
-        <section id="education" class="py-24 md:py-28">
-            <h2 class="section-title reveal"><span class="num">02</span>Education</h2>
-            <!-- data-draw: a line draws down the side as you scroll and switches each entry on -->
-            <div class="timeline max-w-3xl space-y-6" data-draw>
-                <article class="timeline-item is-current card p-6 md:p-7">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="text-lg md:text-xl font-semibold text-ink">Bangladesh University of Engineering and Technology (BUET)</h3>
-                        <span class="font-mono text-sm text-accent">2021 – Present</span>
-                    </div>
-                    <p class="mt-2">B.Sc. in Civil Engineering · Level 4, Term 1</p>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="tag">Major: Structural Engineering</span>
-                        <a href="projects/wind-speed-mapping.html" class="tag hover:border-accent">Thesis: Wind speed mapping <i class="fas fa-arrow-right ml-1"></i></a>
-                    </div>
-                </article>
-                <article class="timeline-item card p-6 md:p-7">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="text-lg md:text-xl font-semibold text-ink">Notre Dame College, Dhaka</h3>
-                        <span class="font-mono text-sm text-slate">2019 – 2021</span>
-                    </div>
-                    <p class="mt-2">Higher Secondary Certificate (HSC)</p>
-                </article>
-                <article class="timeline-item card p-6 md:p-7">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="text-lg md:text-xl font-semibold text-ink">Bhaluka Pilot High School, Mymensingh</h3>
-                        <span class="font-mono text-sm text-slate">2014 – 2019</span>
-                    </div>
-                    <p class="mt-2">Secondary School Certificate (SSC)</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- ============ Skills ============
-             To add a skill, copy one <li class="skill">...</li> line and change the name.
-             Icon names come from fontawesome.com/icons (free ones). -->
-        <section id="skills" class="py-24 md:py-28 reveal">
-            <h2 class="section-title"><span class="num">03</span>Skills &amp; Tools</h2>
-            <ul class="card grid grid-cols-2 sm:grid-cols-5 gap-2 p-4 md:p-6">
-                <li class="skill"><i class="fas fa-drafting-compass"></i><p>AutoCAD</p></li>
-                <li class="skill"><i class="fas fa-building"></i><p>ETABS</p></li>
-                <li class="skill"><i class="fas fa-bridge"></i><p>SAP2000</p></li>
-                <li class="skill"><i class="fas fa-layer-group"></i><p>QGIS</p></li>
-                <li class="skill"><i class="fas fa-earth-asia"></i><p>ArcGIS</p></li>
-                <li class="skill"><i class="fas fa-cube"></i><p>SketchUp</p></li>
-                <li class="skill"><i class="fas fa-camera-retro"></i><p>Enscape</p></li>
-                <li class="skill"><i class="fas fa-square-root-variable"></i><p>MATLAB</p></li>
-                <li class="skill"><i class="fas fa-code"></i><p>C++</p></li>
-                <li class="skill"><i class="fab fa-html5"></i><p>HTML</p></li>
-            </ul>
-        </section>
-
     </div>
 
         <!-- ============ Projects: scroll down and the cards slide sideways ============
@@ -201,7 +148,7 @@
         <section id="projects" class="hscroll" data-hscroll>
             <div class="pin hscroll-pin">
                 <div class="hscroll-head">
-                    <h2 class="section-title"><span class="num">04</span>Selected Projects</h2>
+                    <h2 class="section-title"><span class="num">02</span>Projects</h2>
                     <span class="hscroll-count" aria-hidden="true"><b>01</b> / 04</span>
                 </div>
                 <div class="h-track">
@@ -259,79 +206,160 @@
 
     <div class="max-w-content mx-auto px-6 md:px-10">
 
-        <!-- ============ Experience & Activities ============ -->
-        <section id="experience" class="py-24 md:py-28">
-            <h2 class="section-title reveal"><span class="num">05</span>Experience &amp; Activities</h2>
-            <div class="timeline max-w-3xl space-y-5" data-draw>
-                <article class="timeline-item is-current card accordion">
-                    <button class="accordion-button w-full p-6 flex items-center gap-4 text-left" aria-expanded="false" aria-controls="udvash-details">
-                        <span class="icon-tile"><img src="assets/images/logos/udvash.png" alt="UDVASH logo"></span>
-                        <span class="flex-1">
-                            <span class="block text-lg font-semibold text-ink font-display">Math Teacher <span class="text-accent">@ UDVASH</span></span>
-                            <span class="block font-mono text-sm text-slate mt-1">Sep 2022 – Present</span>
-                        </span>
-                        <i class="fas fa-chevron-down chevron text-accent"></i>
-                    </button>
-                    <div id="udvash-details" class="accordion-panel">
-                        <div>
-                            <ul class="px-6 pb-6 sm:pl-[5.4rem] space-y-2">
-                                <li class="flex gap-3"><i class="fas fa-caret-right text-accent mt-1.5"></i>Tutored and mentored 50,000+ students.</li>
-                                <li class="flex gap-3"><i class="fas fa-caret-right text-accent mt-1.5"></i>Built strong public speaking skills leading large classes and seminars, online and offline.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-                <article class="timeline-item is-current card p-6 flex items-center gap-4">
-                    <span class="icon-tile"><img src="assets/images/logos/ite.svg" alt="ITE logo"></span>
-                    <div>
-                        <h3 class="text-lg font-semibold text-ink">Deputy Vice President <span class="text-accent">@ ITE BUET Student Chapter</span></h3>
-                        <p class="font-mono text-sm text-slate mt-1">Jan 2026 – Present</p>
-                    </div>
-                </article>
-                <article class="timeline-item is-current card p-6 flex items-center gap-4">
-                    <span class="icon-tile"><i class="fab fa-wikipedia-w"></i></span>
-                    <div>
-                        <h3 class="text-lg font-semibold text-ink">Volunteer Contributor <span class="text-accent">@ Wikipedia</span></h3>
-                        <p class="font-mono text-sm text-slate mt-1">2019 – Present</p>
-                    </div>
-                </article>
-                <article class="timeline-item card p-6 flex items-center gap-4">
-                    <span class="icon-tile"><i class="fas fa-leaf"></i></span>
-                    <div>
-                        <h3 class="text-lg font-semibold text-ink">Lifetime Member <span class="text-accent">@ Notre Dame Nature Study Club</span></h3>
-                        <p class="font-mono text-sm text-slate mt-1">Aug 2019 – Apr 2021</p>
-                    </div>
-                </article>
-                <article class="timeline-item card p-6 flex items-center gap-4">
-                    <span class="icon-tile"><i class="fas fa-book-open"></i></span>
-                    <div>
-                        <h3 class="text-lg font-semibold text-ink">Member <span class="text-accent">@ Notre Dame English Club</span></h3>
-                        <p class="font-mono text-sm text-slate mt-1">Aug 2019 – Apr 2021</p>
-                    </div>
-                </article>
-            </div>
+        <!-- ============ Background: education, experience and achievements ============
+             To add an entry, copy one <article class="entry">...</article> block and change its icon and text.
+             Add "is-current" to entries that are still going on: their date turns mint.
+             data-draw: a line draws down through the icons as you scroll and switches each entry on. -->
+        <section id="background" class="py-16 md:py-24">
+            <h2 class="section-title reveal"><span class="num">03</span>Background</h2>
+            <div class="background-grid">
 
-            <!-- Achievements -->
-            <h3 id="achievements" class="mt-20 mb-8 text-2xl font-semibold text-ink flex items-center gap-3 reveal"><i class="fas fa-trophy text-accent text-xl"></i>Achievements</h3>
-            <div class="grid md:grid-cols-3 gap-6 reveal-group">
-                <div class="card card-hover p-6 reveal-item">
-                    <p class="font-mono text-xs text-accent">2020 · 1st place</p>
-                    <p class="mt-3 text-slate-lighter">Won the <a href="https://wikibarta.wikimedia.org.bd/article/1424" target="_blank" rel="noopener" class="text-accent hover:underline">Notre Dame Wikipedia Edit-a-thon</a>, organised by BUET Energy Club.</p>
+                <!-- Education -->
+                <div id="education">
+                    <h3 class="sub-title reveal">Education</h3>
+                    <div class="timeline" data-draw>
+                        <article class="entry is-current">
+                            <span class="icon-tile"><i class="fas fa-graduation-cap"></i></span>
+                            <h4>Bangladesh University of Engineering and Technology (BUET)</h4>
+                            <p>B.Sc. in Civil Engineering · <span class="whitespace-nowrap">Level 4, Term 1</span></p>
+                            <p class="when">2021 – Present</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="tag">Major: Structural Engineering</span>
+                                <a href="projects/wind-speed-mapping.html" class="tag hover:border-accent">Thesis: Wind speed mapping <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </article>
+                        <article class="entry">
+                            <span class="icon-tile"><i class="fas fa-building-columns"></i></span>
+                            <h4>Notre Dame College, Dhaka</h4>
+                            <p>Higher Secondary Certificate (HSC)</p>
+                            <p class="when">2019 – 2021</p>
+                        </article>
+                        <article class="entry">
+                            <span class="icon-tile"><i class="fas fa-school"></i></span>
+                            <h4>Bhaluka Pilot High School, Mymensingh</h4>
+                            <p>Secondary School Certificate (SSC)</p>
+                            <p class="when">2014 – 2019</p>
+                        </article>
+                    </div>
                 </div>
-                <div class="card card-hover p-6 reveal-item">
-                    <p class="font-mono text-xs text-accent">Wikipedia Asian Month</p>
-                    <p class="mt-3 text-slate-lighter">Received a postcard from Taiwan in recognition of contributions to Wikipedia Asian Month.</p>
+
+                <!-- Experience & Activities -->
+                <div id="experience">
+                    <h3 class="sub-title reveal">Experience &amp; Activities</h3>
+                    <div class="timeline" data-draw>
+                        <article class="entry is-current">
+                            <span class="icon-tile"><img src="assets/images/logos/udvash.png" alt="UDVASH logo"></span>
+                            <h4>Math Teacher</h4>
+                            <p>UDVASH</p>
+                            <p class="when">Sep 2022 – Present</p>
+                            <p class="note">Tutored and mentored 50,000+ students, and built strong public speaking skills leading large classes and seminars, online and offline.</p>
+                        </article>
+                        <article class="entry is-current">
+                            <span class="icon-tile"><img src="assets/images/logos/ite.svg" alt="ITE logo"></span>
+                            <h4>Deputy Vice President</h4>
+                            <p>ITE BUET Student Chapter</p>
+                            <p class="when">Jan 2026 – Present</p>
+                        </article>
+                        <article class="entry is-current">
+                            <span class="icon-tile"><i class="fab fa-wikipedia-w"></i></span>
+                            <h4>Volunteer Contributor</h4>
+                            <p>Wikipedia</p>
+                            <p class="when">2019 – Present</p>
+                        </article>
+                        <article class="entry">
+                            <span class="icon-tile"><i class="fas fa-leaf"></i></span>
+                            <h4>Lifetime Member</h4>
+                            <p>Notre Dame Nature Study Club</p>
+                            <p class="when">Aug 2019 – Apr 2021</p>
+                        </article>
+                        <article class="entry">
+                            <span class="icon-tile"><i class="fas fa-book-open"></i></span>
+                            <h4>Member</h4>
+                            <p>Notre Dame English Club</p>
+                            <p class="when">Aug 2019 – Apr 2021</p>
+                        </article>
+                    </div>
                 </div>
-                <div class="card card-hover p-6 reveal-item">
-                    <p class="font-mono text-xs text-accent">Notre Dame College</p>
-                    <p class="mt-3 text-slate-lighter">Awarded the Perfect Attendance certificate.</p>
+
+                <!-- Achievements -->
+                <div id="achievements">
+                    <h3 class="sub-title reveal">Achievements</h3>
+                    <div class="entries reveal-group">
+                        <article class="entry reveal-item">
+                            <span class="icon-tile"><i class="fas fa-trophy"></i></span>
+                            <h4>1st place, 2020</h4>
+                            <p>Won the <a href="https://wikibarta.wikimedia.org.bd/article/1424" target="_blank" rel="noopener" class="text-accent hover:underline">Notre Dame Wikipedia <span class="whitespace-nowrap">Edit-a-thon</span></a>, organised by BUET Energy Club.</p>
+                        </article>
+                        <article class="entry reveal-item">
+                            <span class="icon-tile"><i class="fas fa-envelope-open-text"></i></span>
+                            <h4>Wikipedia Asian Month</h4>
+                            <p>Received a postcard from Taiwan in recognition of my contributions.</p>
+                        </article>
+                        <article class="entry reveal-item">
+                            <span class="icon-tile"><i class="fas fa-calendar-check"></i></span>
+                            <h4>Perfect Attendance</h4>
+                            <p>Certificate from Notre Dame College.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Skills & Languages ============
+             To add a skill, copy one <li>...</li> line in the right group and change the name.
+             Icon names come from fontawesome.com/icons (free ones). -->
+        <section id="skills" class="py-16 md:py-24 reveal">
+            <h2 class="section-title"><span class="num">04</span>Skills &amp; Languages</h2>
+            <div class="card p-6 md:p-9">
+                <div class="skill-grid">
+                    <div>
+                        <h3 class="skill-title">Structures</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-drafting-compass"></i>AutoCAD</li>
+                            <li><i class="fas fa-building"></i>ETABS</li>
+                            <li><i class="fas fa-bridge"></i>SAP2000</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="skill-title">GIS &amp; maps</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-layer-group"></i>QGIS</li>
+                            <li><i class="fas fa-earth-asia"></i>ArcGIS</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="skill-title">3D &amp; rendering</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-cube"></i>SketchUp</li>
+                            <li><i class="fas fa-camera-retro"></i>Enscape</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="skill-title">Code</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-square-root-variable"></i>MATLAB</li>
+                            <li><i class="fas fa-code"></i>C++</li>
+                            <li><i class="fab fa-html5"></i>HTML</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Languages: the big word is "hello" in each language. No test scores or app levels here. -->
+                <div class="mt-9 pt-8 border-t border-white/10">
+                    <h3 class="skill-title">Languages</h3>
+                    <ul class="skill-grid">
+                        <li><span class="hello" lang="bn">হ্যালো</span>Bangla · native</li>
+                        <li><span class="hello" lang="en">Hello</span>English</li>
+                        <li><span class="hello" lang="hi">हैलो</span>Hindi · fluent</li>
+                        <li><span class="hello" lang="de">Hallo</span>German · a bit</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
         <!-- ============ Journal teaser ============ -->
-        <section id="journal" class="py-24 md:py-28 reveal">
-            <h2 class="section-title"><span class="num">06</span>Journal</h2>
+        <section id="journal" class="py-16 md:py-24 reveal">
+            <h2 class="section-title"><span class="num">05</span>Journal</h2>
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
                     <p class="text-lg leading-relaxed max-w-md">Life outside the blueprint. A personal feed where I sometimes post about a trip, a book, or whatever is on my mind.</p>
@@ -343,14 +371,15 @@
         </section>
 
         <!-- ============ Contact ============ -->
-        <section id="contact" class="py-28 md:py-36 text-center reveal">
-            <p class="eyebrow mb-5">07 · What's next?</p>
+        <section id="contact" class="py-24 md:py-32 text-center reveal">
+            <p class="eyebrow mb-5">06 · What's next?</p>
             <h2 class="font-bold text-ink tracking-tight leading-none text-[clamp(3rem,11vw,6.5rem)]">Let's <span class="text-accent">talk.</span></h2>
             <p class="max-w-xl mx-auto mt-7 text-lg leading-relaxed">
                 I'm always open to new projects, creative ideas, and opportunities to be part of an amazing team.
                 Whether you have a question or just want to say hi, my inbox is open.
             </p>
             <a href="mailto:jobayerhosen420@gmail.com" class="btn btn-solid mt-10 !text-base !px-8 !py-4"><i class="fas fa-envelope"></i> Say hello</a>
+            <p class="mt-6 font-mono text-sm"><a href="mailto:jobayerhosen420@gmail.com" class="hover:text-accent transition-colors">jobayerhosen420@gmail.com</a></p>
         </section>
     </div>
     </main>

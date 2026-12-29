@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js scroll-smooth">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,15 +32,13 @@
             <a href="index.html" class="logo-mark" aria-label="Jobayer Hosen, home">JH</a>
             <nav class="hidden lg:flex items-center gap-1" aria-label="Main">
                 <a href="index.html#about" class="nav-link">About</a>
-                <a href="index.html#education" class="nav-link">Education</a>
-                <a href="index.html#skills" class="nav-link">Skills</a>
                 <a href="index.html#projects" class="nav-link">Projects</a>
-                <a href="index.html#experience" class="nav-link">Experience</a>
+                <a href="index.html#background" class="nav-link">Background</a>
+                <a href="index.html#skills" class="nav-link">Skills</a>
                 <a href="journal.html" class="nav-link is-active">Journal</a>
-                <a href="index.html#contact" class="nav-link">Contact</a>
             </nav>
             <div class="flex items-center gap-2">
-                <a href="mailto:jobayerhosen420@gmail.com" class="btn btn-solid !py-2 !px-4 !text-sm hidden sm:inline-flex">Say hello</a>
+                <a href="index.html#contact" class="btn btn-solid !py-2 !px-4 !text-sm hidden sm:inline-flex">Say hello</a>
                 <button id="menu-button" class="menu-button lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
                     <i class="fas fa-bars text-lg"></i>
                 </button>
@@ -63,12 +61,11 @@
     <aside id="mobile-menu" class="mobile-menu lg:hidden" aria-hidden="true">
         <nav aria-label="Mobile">
             <a href="index.html#about"><span>01</span>About</a>
-            <a href="index.html#education"><span>02</span>Education</a>
-            <a href="index.html#skills"><span>03</span>Skills</a>
-            <a href="index.html#projects"><span>04</span>Projects</a>
-            <a href="index.html#experience"><span>05</span>Experience</a>
-            <a href="journal.html"><span>06</span>Journal</a>
-            <a href="index.html#contact"><span>07</span>Contact</a>
+            <a href="index.html#projects"><span>02</span>Projects</a>
+            <a href="index.html#background"><span>03</span>Background</a>
+            <a href="index.html#skills"><span>04</span>Skills</a>
+            <a href="journal.html"><span>05</span>Journal</a>
+            <a href="index.html#contact"><span>06</span>Contact</a>
         </nav>
         <div class="social-row flex flex-wrap gap-3 pt-8">
             <a href="https://www.linkedin.com/in/jobayerx/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -87,6 +84,11 @@
             <span class="line"><span style="--d:280">the <span class="text-accent">blueprint.</span></span></span>
         </h1>
         <p class="mt-6 text-lg md:text-xl max-w-xl leading-relaxed fade-up" style="--d:560">A personal feed. Sometimes a trip, sometimes a book, sometimes just a thought.</p>
+        <!-- Phones and tablets: the map and reading list sit below the posts, so these jump straight to them -->
+        <nav class="mt-7 flex flex-wrap gap-3 lg:hidden fade-up" style="--d:680" aria-label="On this page">
+            <a href="#journal-map" class="btn btn-ghost !py-2 !px-4 !text-sm"><i class="fas fa-map-location-dot"></i> Where I've been</a>
+            <a href="#journal-reading" class="btn btn-ghost !py-2 !px-4 !text-sm"><i class="fas fa-book-open"></i> Reading now</a>
+        </nav>
 
         <div class="mt-14 grid lg:grid-cols-3 gap-8 items-start">
             <div id="journal-feed" class="lg:col-span-2 space-y-8"></div>
