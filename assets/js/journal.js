@@ -42,8 +42,15 @@
         if (a.y === b.y && a.d) return a.d + ' ' + MONTHS[a.m - 1] + ' – ' + fmtDate(to);
         return fmtDate(from) + ' – ' + fmtDate(to);
     }
-    function paragraphs(post) { return Array.isArray(post.text) ? post.text : (post.text ? [post.text] : []); }
-    function photoUrls(post) { return (post.photos || []).map(name => (post.folder || '') + name); }
+    // A post is either one block of text and photos, or several "sections" that each have their own
+    function sectionsOf(post) { return post.sections && post.sections.length ? post.sections : [post]; }
+    function paragraphs(part) { return Array.isArray(part.text) ? part.text : (part.text ? [part.text] : []); }
+    function photosOf(part) {
+        return (part.photos || []).map(p => {
+            const photo = typeof p === 'string' ? { file: p } : p;
+            return { src: (part.folder || '') + photo.file, wide: photo.wide, alt: photo.alt };
+        });
+    }
     function metaLine(post) { return [fmtRange(post.date, post.to), post.tag].filter(Boolean).join(' · '); }
     function gridClass(count) {
         return 'photo-grid' + (count === 1 ? ' is-one' : '') + (count >= 3 && count % 2 ? ' is-odd' : '') + (count >= 3 && count !== 4 ? ' is-wide' : '');
@@ -58,15 +65,16 @@
         const post = posts[0];
         if (!post) return;
         const url = 'journal.html#' + encodeURIComponent(post.id);
+        const first = sectionsOf(post)[0];
         if (latest) {
             latest.append(
                 h('p', { class: 'font-mono text-xs text-accent', text: 'Latest · ' + metaLine(post) }),
                 h('a', { href: url, class: 'block mt-2 text-2xl font-display font-semibold text-ink hover:text-accent transition-colors', text: post.title }),
-                h('p', { class: 'mt-2 leading-relaxed', text: paragraphs(post)[0] || '' })
+                h('p', { class: 'mt-2 leading-relaxed', text: paragraphs(first)[0] || '' })
             );
         }
         if (photosBox) {
-            const urls = photoUrls(post).slice(0, 3);
+            const urls = photosOf(first).slice(0, 3).map(p => p.src);
             photosBox.className = gridClass(urls.length).replace(' is-wide', '');
             urls.forEach(src => photosBox.append(h('a', { href: url, class: 'photo-tile', style: 'cursor:pointer', 'aria-label': post.title },
                 h('img', { src: src, alt: '', loading: 'lazy' }))));
@@ -84,19 +92,27 @@
             return;
         }
         posts.forEach(post => {
-            const urls = photoUrls(post);
-            const text = h('div', { class: 'post-text mt-4 text-lg leading-relaxed text-slate-light' });
-            paragraphs(post).forEach(p => text.append(h('p', { text: p })));
             const article = h('article', { id: post.id, class: 'card p-6 md:p-8 reveal scroll-mt-28' },
                 h('p', { class: 'font-mono text-xs text-accent', text: metaLine(post) }),
-                h('h2', { class: 'mt-2 text-2xl md:text-3xl font-semibold text-ink', text: post.title }),
-                text);
-            if (urls.length) {
-                const grid = h('div', { class: gridClass(urls.length) + ' mt-6' });
-                urls.forEach((src, i) => grid.append(h('a', { href: src, class: 'photo-tile', 'data-lightbox': post.id },
-                    h('img', { src: src, alt: post.title + ', photo ' + (i + 1), loading: 'lazy' }))));
+                h('h2', { class: 'mt-2 text-2xl md:text-3xl font-semibold text-ink', text: post.title }));
+            let count = 0;
+            sectionsOf(post).forEach((part, n) => {
+                if (part.label) article.append(h('h3', { class: 'post-label font-mono text-sm text-accent' + (n ? ' is-next' : ''), text: part.label }));
+                const text = h('div', { class: 'post-text mt-4 text-lg leading-relaxed text-slate-light' });
+                paragraphs(part).forEach(p => text.append(h('p', { text: p })));
+                article.append(text);
+                const photos = photosOf(part);
+                if (!photos.length) return;
+                // Photos marked "wide" set their own layout; otherwise it depends on how many there are
+                const mixed = photos.some(p => p.wide);
+                const grid = h('div', { class: (mixed ? 'photo-grid' : gridClass(photos.length)) + ' mt-6' });
+                photos.forEach(p => {
+                    count += 1;
+                    grid.append(h('a', { href: p.src, class: 'photo-tile' + (p.wide ? ' is-full' : ''), 'data-lightbox': post.id },
+                        h('img', { src: p.src, alt: p.alt || post.title + ', photo ' + count, loading: 'lazy' })));
+                });
                 article.append(grid);
-            }
+            });
             feed.append(article);
         });
     }

@@ -342,6 +342,9 @@ a.status-pill:hover { border-color: var(--accent); }
 
 /* ---------- Journal feed ---------- */
 .post-text p + p { margin-top: 0.9em; }
+/* Labels for posts with several sections, such as one trip per year */
+.post-label { margin-top: 1.5rem; }
+.post-label.is-next { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .photo-tile { position: relative; display: block; overflow: hidden; border-radius: 12px; aspect-ratio: 4 / 5; cursor: zoom-in; background: var(--surface-2); }
 .photo-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
@@ -349,6 +352,8 @@ a.status-pill:hover { border-color: var(--accent); }
 /* An odd number of photos: the first one runs full width */
 .photo-grid.is-odd .photo-tile:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
 .photo-grid.is-one .photo-tile { aspect-ratio: auto; }
+/* A photo marked "wide" in entries.js: full width, not cropped */
+.photo-tile.is-full { grid-column: 1 / -1; aspect-ratio: auto; }
 @media (min-width: 640px) {
     .photo-grid.is-wide { grid-template-columns: repeat(3, 1fr); }
     .photo-grid.is-wide.is-odd .photo-tile:first-child { grid-column: auto; aspect-ratio: 4 / 5; }
